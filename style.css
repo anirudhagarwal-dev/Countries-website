@@ -1,0 +1,42 @@
+
+body{
+    background-color: rgb(98, 175, 231);
+    font-family: "Poppins",sans-serif;
+    }
+header{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:20px
+}
+header h1 {
+  font-size: 3rem;
+  padding: 5px;
+  color: rgb(32, 64, 143);
+}
+.searchmain{
+    display:flex;
+    gap:10px;
+    width:100%;
+    max-width:480px;
+}
+.searchmain input{flex:1;
+    padding:14px 16px;
+    border-radius:10px;
+    border:1px solid rgb(234, 237, 234);
+    background:transparent;
+    color:inherit;
+    font-size: 1rem;
+}
+.btn{
+    padding: 12px 14px;
+    border-radius: 20px;
+    border:none;
+    cursor: pointer;
+    color: rgb(3, 35, 114);
+}
+#countries {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
