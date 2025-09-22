@@ -1,42 +1,99 @@
+body {
+  background-color: lightblue;
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
 
-body{
-    background-color: rgb(98, 175, 231);
-    font-family: "Poppins",sans-serif;
-    }
-header{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    margin-bottom:20px
+header {
+  margin-bottom: 20px;
 }
+
 header h1 {
-  font-size: 3rem;
-  padding: 5px;
-  color: rgb(32, 64, 143);
+  font-size: 2rem;
+  color: darkblue;
+  margin: 10px 0;
 }
-.searchmain{
-    display:flex;
-    gap:10px;
-    width:100%;
-    max-width:480px;
+
+.searchmain {
+  display: flex;
+  justify-content: center;
+  margin: 10px auto;
+  max-width: 400px;
 }
-.searchmain input{flex:1;
-    padding:14px 16px;
-    border-radius:10px;
-    border:1px solid rgb(234, 237, 234);
-    background:transparent;
-    color:inherit;
-    font-size: 1rem;
+
+.searchmain input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid gray;
+  border-radius: 5px;
 }
-.btn{
-    padding: 12px 14px;
-    border-radius: 20px;
-    border:none;
-    cursor: pointer;
-    color: rgb(3, 35, 114);
+
+.btn {
+  padding: 10px 15px;
+  margin-left: 5px;
+  border: none;
+  border-radius: 5px;
+  background: white;
+  color: darkblue;
+  cursor: pointer;
 }
+
 #countries {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 15px;
+  padding: 10px;
+}
+
+.country-card {
+  background: navy;
+  color: white;
+  border-radius: 6px;
+  padding: 10px;
+  width: 150px;
+  text-align: center;
+}
+
+.country-card img {
+  width: 100%;
+  border-radius: 6px;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin: 8px 0;
+}
+
+p {
+  font-size: 0.9rem;
+  margin: 3px 0;
+}
+
+#closecard {
+  background: green;
+  color: white;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.pagination {
+  margin: 20px 0;
+}
+
+.pagination button {
+  padding: 6px 10px;
+  margin: 3px;
+  border: none;
+  border-radius: 4px;
+  background: lightgray;
+  cursor: pointer;
+}
+
+.pagination button.active {
+  background: darkgray;
 }
