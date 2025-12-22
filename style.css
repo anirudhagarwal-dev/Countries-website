@@ -1,33 +1,64 @@
 body {
-  background-color: lightblue;
-  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #e6f0ff 0%, #f3f9ff 50%, #eef7ff 100%);
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
   margin: 0;
   padding: 0;
   text-align: center;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 header {
   margin-bottom: 20px;
 }
 
-header h1 {
-  font-size: 2rem;
-  color: darkblue;
-  margin: 10px 0;
+.header .title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: #1a237e;
+  margin: 8px 0 10px;
+}
+ 
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
 }
 
-.searchmain {
+.searchbar {
+  position: relative;
   display: flex;
   justify-content: center;
-  margin: 10px auto;
-  max-width: 400px;
+  margin: 10px auto 6px;
+  max-width: 520px;
 }
 
-.searchmain input {
-  flex: 1;
-  padding: 10px;
-  border: 1px solid gray;
-  border-radius: 5px;
+.searchbar input {
+  width: 100%;
+  padding: 12px 16px 12px 40px;
+  border: 1px solid #cfd8dc;
+  border-radius: 28px;
+  outline: none;
+  background: #ffffff;
+  box-shadow: 0 6px 24px rgba(28, 42, 90, 0.06);
+  transition: box-shadow 240ms ease, transform 240ms ease;
+  font-size: 0.95rem;
+}
+.searchbar input:focus {
+  box-shadow: 0 10px 28px rgba(28, 42, 90, 0.12);
+  transform: translateY(-1px);
+}
+.searchbar .search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #5c6bc0;
+  font-size: 1rem;
 }
 
 .btn {
@@ -40,36 +71,71 @@ header h1 {
   cursor: pointer;
 }
 
+#status {
+  min-height: 20px;
+  color: #0a0a0a;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+#status[data-type="loading"] {
+  color: #0a4;
+}
+#status[data-type="error"] {
+  color: #b00;
+}
+#status[data-type="success"] {
+  color: #084;
+}
+
 #countries {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 15px;
-  padding: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  padding: 8px 0 12px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .country-card {
-  background: navy;
-  color: white;
-  border-radius: 6px;
-  padding: 10px;
-  width: 150px;
+  background: #1a237e;
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 14px 14px 12px;
+  width: auto;
   text-align: center;
+  transition: transform 260ms ease, box-shadow 260ms ease, filter 260ms ease;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(26, 35, 126, 0.24);
 }
 
 .country-card img {
   width: 100%;
-  border-radius: 6px;
+  height: 96px;
+  object-fit: contain;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
 }
 
 h3 {
-  font-size: 1.2rem;
-  margin: 8px 0;
+  font-size: 1rem;
+  margin: 10px 0 2px;
+  font-weight: 600;
 }
 
 p {
-  font-size: 0.9rem;
-  margin: 3px 0;
+  font-size: 0.82rem;
+  margin: 2px 0 0;
+  color: #c5cae9;
+}
+
+.country-card:hover,
+.country-card:focus {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 16px 36px rgba(26, 35, 126, 0.38), 0 0 0 4px rgba(0, 188, 212, 0.18) inset;
+  outline: none;
+  filter: drop-shadow(0 4px 10px rgba(0, 188, 212, 0.15));
 }
 
 #closecard {
@@ -82,18 +148,110 @@ p {
 }
 
 .pagination {
-  margin: 20px 0;
+  margin: 14px 0 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
 }
 
 .pagination button {
-  padding: 6px 10px;
-  margin: 3px;
+  padding: 8px 12px;
   border: none;
-  border-radius: 4px;
-  background: lightgray;
+  border-radius: 10px;
+  background: #e8eaf6;
+  color: #1a237e;
   cursor: pointer;
+  transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+  min-width: 38px;
 }
 
 .pagination button.active {
-  background: darkgray;
+  background: #3949ab;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(57, 73, 171, 0.35);
+}
+
+#countries[data-loading="true"] {
+  position: relative;
+}
+#countries[data-loading="true"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  display: block;
+  border-radius: 8px;
+}
+
+@media (min-width: 480px) {
+  #countries {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .country-card {
+    width: auto;
+  }
+}
+@media (min-width: 768px) {
+  #countries {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  #countries {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+.detail .country-detail {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 16px;
+}
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.detail .flag img {
+  width: 100%;
+  max-height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.detail .info {
+  text-align: left;
+  background: rgba(255,255,255,0.8);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.detail .info h2 {
+  margin-top: 0;
+  color: darkblue;
+}
+@media (min-width: 768px) {
+  .detail-layout {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.skeleton-card {
+  border-radius: 16px;
+  height: 180px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.7) 40%, rgba(255,255,255,0.4) 55%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s infinite;
+  box-shadow: 0 8px 24px rgba(26, 35, 126, 0.12);
+}
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.empty {
+  color: #1a237e;
+  background: #e8eaf6;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 10px auto;
+  max-width: 480px;
 }
