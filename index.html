@@ -4,20 +4,25 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>MY EARTH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="main">
-        <header>
-        <h1>Country Guide</h1>
-        <div class="searchmain">
-             <input type="text" id="searchInput" placeholder="Search country">
-             <button class="btn" id="searchBtn">Search</button>
-        </div>
+      <div class="container">
+        <header class="header">
+          <h1 class="title">Country Guide</h1>
+          <div class="searchbar">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="text" id="searchInput" placeholder="Search country" aria-label="Search country by name">
+          </div>
+          <div id="status" aria-live="polite" class="status"></div>
         </header>
-     <div id="countries"></div>
-     <div class="pagination" id="pagination"></div>
-        
+        <div id="countries" role="list" aria-label="Countries list"></div>
+        <div class="pagination" id="pagination" aria-label="Pagination"></div>
+      </div>
     </div>
 <script src="script.js"></script>
 </body>
