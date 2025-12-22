@@ -1,6 +1,9 @@
 const PRIMARY_API = "https://www.apicountries.com/countries";
 const FALLBACK_API = "https://restcountries.com/v3.1/all";
-const PAGE_SIZE = 6;
+function computePageSize() {
+  return 18;
+}
+let PAGE_SIZE = computePageSize();
 const CORS_PROXY = "https://api.allorigins.win/raw?url=";
 
 const countriesContainer = document.getElementById("countries");
@@ -83,6 +86,7 @@ function normalizeCountry(item) {
     languages,
     region: item?.region ?? "",
     subregion: item?.subregion ?? "",
+    continents: Array.isArray(item?.continents) ? item.continents : (item?.continent ? [item.continent] : [])
   };
 }
 
@@ -120,7 +124,7 @@ function renderCountriesPage(page) {
     card.innerHTML = `
       <img src="${c.flags.png}" alt="Flag of ${c.name}">
       <h3>${c.name}</h3>
-      <p>${c.region}${c.subregion ? " • " + c.subregion : ""}</p>
+      <p><span class="chip">${(c.continents && c.continents[0]) ? c.continents[0] : (c.region || "")}</span>${c.subregion ? c.subregion : ""}</p>
     `;
     card.addEventListener("click", () => {
       const codeParam = c.cca3 ? `code=${encodeURIComponent(c.cca3)}` : `name=${encodeURIComponent(c.name)}`;
@@ -128,6 +132,9 @@ function renderCountriesPage(page) {
     });
     countriesContainer.appendChild(card);
   });
+  countriesContainer.classList.remove("fade-in");
+  void countriesContainer.offsetWidth;
+  countriesContainer.classList.add("fade-in");
   renderPaginationLimited();
 }
 
@@ -193,7 +200,7 @@ function applySearch() {
 
 async function init() {
   try {
-    renderSkeleton(12);
+    renderSkeleton(Math.min(PAGE_SIZE, 24));
     allCountries = await fetchCountries();
     filteredCountries = [...allCountries];
     setStatus(`Loaded ${allCountries.length} countries`, "success");
@@ -209,6 +216,14 @@ async function init() {
 searchInput.addEventListener("input", applySearch);
 searchInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") applySearch();
+});
+
+window.addEventListener("resize", () => {
+  const newSize = computePageSize();
+  if (newSize !== PAGE_SIZE) {
+    PAGE_SIZE = newSize;
+    renderCountriesPage(1);
+  }
 });
 
 init();
