@@ -1,5 +1,6 @@
 body {
-  background: linear-gradient(135deg, #e6f0ff 0%, #f3f9ff 50%, #eef7ff 100%);
+  background: url("img/bg.png") no-repeat center center fixed;
+  background-size: cover;
   font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
   margin: 0;
   padding: 0;
@@ -15,25 +16,25 @@ header {
 }
 
 .header .title {
-  font-size: 2.6rem;
+  font-size: 2.2rem;
   font-weight: 700;
   letter-spacing: 0.5px;
   color: #1a237e;
-  margin: 8px 0 10px;
+  margin: 4px 0 6px;
 }
  
 .container {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 16px;
+  padding: 12px;
 }
 
 .searchbar {
   position: relative;
   display: flex;
   justify-content: center;
-  margin: 10px auto 6px;
+  margin: 6px auto 6px;
   max-width: 520px;
 }
 
@@ -44,12 +45,12 @@ header {
   border-radius: 28px;
   outline: none;
   background: #ffffff;
-  box-shadow: 0 6px 24px rgba(28, 42, 90, 0.06);
+  box-shadow: 0 4px 16px rgba(28, 42, 90, 0.06);
   transition: box-shadow 240ms ease, transform 240ms ease;
   font-size: 0.95rem;
 }
 .searchbar input:focus {
-  box-shadow: 0 10px 28px rgba(28, 42, 90, 0.12);
+  box-shadow: 0 8px 24px rgba(28, 42, 90, 0.12);
   transform: translateY(-1px);
 }
 .searchbar .search-icon {
@@ -91,51 +92,60 @@ header {
 #countries {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 16px;
-  padding: 8px 0 12px;
+  gap: 12px;
+  padding: 6px 0 8px;
   max-width: 1200px;
   margin: 0 auto;
 }
 
 .country-card {
-  background: #1a237e;
-  color: #ffffff;
-  border-radius: 16px;
-  padding: 14px 14px 12px;
+  background: #ffffff;
+  color: #1a237e;
+  border-radius: 12px;
+  padding: 10px 10px 8px;
   width: auto;
   text-align: center;
-  transition: transform 260ms ease, box-shadow 260ms ease, filter 260ms ease;
+  transition: transform 240ms ease, box-shadow 240ms ease, filter 240ms ease;
   border: none;
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(26, 35, 126, 0.24);
+  box-shadow: 0 4px 14px rgba(26, 35, 126, 0.12);
 }
 
 .country-card img {
   width: 100%;
-  height: 96px;
+  height: 72px;
   object-fit: contain;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  background: rgba(25, 25, 25, 0.02);
+  border-radius: 10px;
 }
 
 h3 {
-  font-size: 1rem;
-  margin: 10px 0 2px;
-  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 8px 0 2px;
+  font-weight: 700;
+  color: #0d1b66;
 }
 
 p {
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   margin: 2px 0 0;
-  color: #c5cae9;
+  color: #5f6e9a;
+}
+.chip {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e8eaf6;
+  color: #1a237e;
+  font-size: 0.72rem;
+  margin-right: 6px;
 }
 
 .country-card:hover,
 .country-card:focus {
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 16px 36px rgba(26, 35, 126, 0.38), 0 0 0 4px rgba(0, 188, 212, 0.18) inset;
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 12px 28px rgba(26, 35, 126, 0.18);
   outline: none;
-  filter: drop-shadow(0 4px 10px rgba(0, 188, 212, 0.15));
 }
 
 #closecard {
@@ -161,14 +171,21 @@ p {
   background: #e8eaf6;
   color: #1a237e;
   cursor: pointer;
-  transition: transform 220ms ease, background 220ms ease, box-shadow 220ms ease;
+  transition: transform 240ms ease, background 240ms ease, box-shadow 240ms ease, opacity 240ms ease;
   min-width: 38px;
 }
-
+.pagination button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
 .pagination button.active {
   background: #3949ab;
   color: #fff;
   box-shadow: 0 4px 12px rgba(57, 73, 171, 0.35);
+}
+.pagination button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  box-shadow: none;
 }
 
 #countries[data-loading="true"] {
@@ -196,6 +213,11 @@ p {
   }
 }
 @media (min-width: 1024px) {
+  #countries {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (min-width: 1280px) {
   #countries {
     grid-template-columns: repeat(6, 1fr);
   }
@@ -235,12 +257,12 @@ p {
 }
 
 .skeleton-card {
-  border-radius: 16px;
-  height: 180px;
-  background: linear-gradient(90deg, rgba(255,255,255,0.4) 25%, rgba(255,255,255,0.7) 40%, rgba(255,255,255,0.4) 55%);
+  border-radius: 12px;
+  height: 150px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.35) 25%, rgba(255,255,255,0.65) 40%, rgba(255,255,255,0.35) 55%);
   background-size: 200% 100%;
   animation: shimmer 1.2s infinite;
-  box-shadow: 0 8px 24px rgba(26, 35, 126, 0.12);
+  box-shadow: 0 4px 12px rgba(26, 35, 126, 0.12);
 }
 @keyframes shimmer {
   0% { background-position: 200% 0; }
@@ -254,4 +276,12 @@ p {
   padding: 16px;
   margin: 10px auto;
   max-width: 480px;
+}
+
+.fade-in {
+  animation: fadeIn 260ms ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0.15; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
