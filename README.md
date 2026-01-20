@@ -47,3 +47,5 @@ Countries Explorer provides a clean and intuitive interface to search, browse, a
 1. Clone the repository:
    ```bash
    git clone https://github.com/anirudhagarwal-dev/Countries-website.git
+
+---
